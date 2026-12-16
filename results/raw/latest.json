@@ -1,0 +1,1524 @@
+{
+  "timestamp": "2026-12-16T12:34:04-03:00",
+  "config": {
+    "go_url": "http://127.0.0.1:8088",
+    "rust_url": "http://127.0.0.1:8081",
+    "warmup_sec": 3,
+    "duration_sec": 10,
+    "curve_duration_sec": 5,
+    "concurrency": 32,
+    "curve_concurrency": 16,
+    "quick_mode": false,
+    "docker_collector": true
+  },
+  "main_suite": [
+    {
+      "suite": "main",
+      "workload": "crypto",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/crypto",
+      "total_requests": 11312,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 1131.09,
+      "latency_ms": {
+        "min": 1.943,
+        "mean": 28.234,
+        "p50": 27.367,
+        "p90": 39.22,
+        "p95": 41.562,
+        "p99": 46.191,
+        "max": 76.053
+      },
+      "compute_ms": {
+        "mean": 1.692,
+        "p50": 1.642,
+        "p95": 1.906
+      },
+      "overhead_mean_ms": 26.542,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 7,
+        "avg_cpu_pct": 145.54,
+        "peak_cpu_pct": 204.8,
+        "avg_mem_mib": 47.7,
+        "peak_mem_mib": 48.1
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "crypto",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/crypto",
+      "total_requests": 16427,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 1642.3,
+      "latency_ms": {
+        "min": 1.225,
+        "mean": 19.445,
+        "p50": 17.744,
+        "p90": 27.727,
+        "p95": 30.321,
+        "p99": 78.422,
+        "max": 99.94
+      },
+      "compute_ms": {
+        "mean": 1.472,
+        "p50": 1.073,
+        "p95": 1.496
+      },
+      "overhead_mean_ms": 17.973,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 6,
+        "avg_cpu_pct": 170.88,
+        "peak_cpu_pct": 206.19,
+        "avg_mem_mib": 48.22,
+        "peak_mem_mib": 48.56
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "crypto",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/crypto",
+      "total_requests": 13425,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 1342.32,
+      "latency_ms": {
+        "min": 1.909,
+        "mean": 23.733,
+        "p50": 8.702,
+        "p90": 75.206,
+        "p95": 77.504,
+        "p99": 82.081,
+        "max": 94.14
+      },
+      "compute_ms": {
+        "mean": 7.268,
+        "p50": 1.607,
+        "p95": 67.39
+      },
+      "overhead_mean_ms": 16.465,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 221.17,
+        "peak_cpu_pct": 231.61,
+        "avg_mem_mib": 69.24,
+        "peak_mem_mib": 69.82
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "crypto",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/crypto",
+      "total_requests": 13270,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 1326.68,
+      "latency_ms": {
+        "min": 1.325,
+        "mean": 24.095,
+        "p50": 6.774,
+        "p90": 79.613,
+        "p95": 82.275,
+        "p99": 88.268,
+        "max": 105.832
+      },
+      "compute_ms": {
+        "mean": 10.051,
+        "p50": 1.589,
+        "p95": 76.65
+      },
+      "overhead_mean_ms": 14.044,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 7,
+        "avg_cpu_pct": 143.1,
+        "peak_cpu_pct": 200.65,
+        "avg_mem_mib": 20.71,
+        "peak_mem_mib": 21.13
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "dlp",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/dlp",
+      "total_requests": 25413,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 2540.95,
+      "latency_ms": {
+        "min": 0.811,
+        "mean": 12.564,
+        "p50": 11.939,
+        "p90": 21.43,
+        "p95": 25.574,
+        "p99": 33.055,
+        "max": 47.529
+      },
+      "compute_ms": {
+        "mean": 0.707,
+        "p50": 0.616,
+        "p95": 0.76
+      },
+      "overhead_mean_ms": 11.857,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 6,
+        "avg_cpu_pct": 172.26,
+        "peak_cpu_pct": 207.31,
+        "avg_mem_mib": 50.08,
+        "peak_mem_mib": 50.34
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "dlp",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/dlp",
+      "total_requests": 93519,
+      "error_count": 1,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10.01,
+      "rps": 9346.46,
+      "latency_ms": {
+        "min": 0.236,
+        "mean": 3.403,
+        "p50": 2.815,
+        "p90": 7.025,
+        "p95": 8.349,
+        "p99": 11.428,
+        "max": 17.996
+      },
+      "compute_ms": {
+        "mean": 0.056,
+        "p50": 0.055,
+        "p95": 0.069
+      },
+      "overhead_mean_ms": 3.347,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 11,
+        "avg_cpu_pct": 97.17,
+        "peak_cpu_pct": 214.68,
+        "avg_mem_mib": 49.87,
+        "peak_mem_mib": 50.27
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "dlp",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/dlp",
+      "total_requests": 74302,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 7426.79,
+      "latency_ms": {
+        "min": 0.648,
+        "mean": 4.281,
+        "p50": 4.003,
+        "p90": 6.463,
+        "p95": 7.5,
+        "p99": 9.266,
+        "max": 16.697
+      },
+      "compute_ms": {
+        "mean": 0.097,
+        "p50": 0.085,
+        "p95": 0.18
+      },
+      "overhead_mean_ms": 4.184,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 351.97,
+        "peak_cpu_pct": 360.65,
+        "avg_mem_mib": 71.87,
+        "peak_mem_mib": 72.54
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "dlp",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/dlp",
+      "total_requests": 101595,
+      "error_count": 7,
+      "error_rate_pct": 0.01,
+      "elapsed_sec": 10.01,
+      "rps": 10153.59,
+      "latency_ms": {
+        "min": 0.285,
+        "mean": 3.124,
+        "p50": 1.918,
+        "p90": 3.18,
+        "p95": 3.919,
+        "p99": 39.636,
+        "max": 47.506
+      },
+      "compute_ms": {
+        "mean": 0.141,
+        "p50": 0.082,
+        "p95": 0.21
+      },
+      "overhead_mean_ms": 2.983,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 6,
+        "avg_cpu_pct": 171.79,
+        "peak_cpu_pct": 208.6,
+        "avg_mem_mib": 23.71,
+        "peak_mem_mib": 24.62
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "concurrency",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/concurrency",
+      "total_requests": 15257,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 1525.34,
+      "latency_ms": {
+        "min": 3.519,
+        "mean": 20.925,
+        "p50": 20.465,
+        "p90": 31.793,
+        "p95": 35.836,
+        "p99": 43.594,
+        "max": 96.409
+      },
+      "compute_ms": {
+        "mean": 10.419,
+        "p50": 9.446,
+        "p95": 19.986
+      },
+      "overhead_mean_ms": 10.506,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 7,
+        "avg_cpu_pct": 142.19,
+        "peak_cpu_pct": 199.6,
+        "avg_mem_mib": 72.91,
+        "peak_mem_mib": 77.57
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "concurrency",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/concurrency",
+      "total_requests": 4029,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 402.84,
+      "latency_ms": {
+        "min": 4.205,
+        "mean": 79.048,
+        "p50": 79.614,
+        "p90": 101.444,
+        "p95": 107.712,
+        "p99": 119.664,
+        "max": 211.472
+      },
+      "compute_ms": {
+        "mean": 4.614,
+        "p50": 4.635,
+        "p95": 5.371
+      },
+      "overhead_mean_ms": 74.434,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 6,
+        "avg_cpu_pct": 142.01,
+        "peak_cpu_pct": 177.45,
+        "avg_mem_mib": 62.98,
+        "peak_mem_mib": 72.17
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "concurrency",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/concurrency",
+      "total_requests": 16747,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 1674.3,
+      "latency_ms": {
+        "min": 6.418,
+        "mean": 19.081,
+        "p50": 18.996,
+        "p90": 22.451,
+        "p95": 24.399,
+        "p99": 28.292,
+        "max": 34.901
+      },
+      "compute_ms": {
+        "mean": 17.024,
+        "p50": 17.761,
+        "p95": 19.838
+      },
+      "overhead_mean_ms": 2.057,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 233.12,
+        "peak_cpu_pct": 237.43,
+        "avg_mem_mib": 71.78,
+        "peak_mem_mib": 72.28
+      }
+    },
+    {
+      "suite": "main",
+      "workload": "concurrency",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/concurrency",
+      "total_requests": 17529,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 10,
+      "rps": 1752.4,
+      "latency_ms": {
+        "min": 10.744,
+        "mean": 18.222,
+        "p50": 17.98,
+        "p90": 19.105,
+        "p95": 20.039,
+        "p99": 25.02,
+        "max": 37.991
+      },
+      "compute_ms": {
+        "mean": 17.811,
+        "p50": 17.632,
+        "p95": 19.419
+      },
+      "overhead_mean_ms": 0.411,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 7,
+        "avg_cpu_pct": 132.51,
+        "peak_cpu_pct": 186.56,
+        "avg_mem_mib": 26.36,
+        "peak_mem_mib": 27.04
+      }
+    }
+  ],
+  "crypto_curve": [
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/crypto",
+      "param_label": "iterations",
+      "param_value": 100,
+      "total_requests": 124203,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5.01,
+      "rps": 24813.63,
+      "latency_ms": {
+        "min": 0.105,
+        "mean": 0.638,
+        "p50": 0.574,
+        "p90": 1.087,
+        "p95": 1.254,
+        "p99": 1.87,
+        "max": 5.065
+      },
+      "compute_ms": {
+        "mean": 0.024,
+        "p50": 0.023,
+        "p95": 0.028
+      },
+      "overhead_mean_ms": 0.614,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 207.86,
+        "peak_cpu_pct": 211.79,
+        "avg_mem_mib": 50.21,
+        "peak_mem_mib": 50.74
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/crypto",
+      "param_label": "iterations",
+      "param_value": 100,
+      "total_requests": 119477,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5.01,
+      "rps": 23867.16,
+      "latency_ms": {
+        "min": 0.098,
+        "mean": 0.662,
+        "p50": 0.567,
+        "p90": 1.138,
+        "p95": 1.429,
+        "p99": 2.423,
+        "max": 10.111
+      },
+      "compute_ms": {
+        "mean": 0.013,
+        "p50": 0.012,
+        "p95": 0.016
+      },
+      "overhead_mean_ms": 0.649,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 130.19,
+        "peak_cpu_pct": 198.91,
+        "avg_mem_mib": 49.36,
+        "peak_mem_mib": 49.91
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/crypto",
+      "param_label": "iterations",
+      "param_value": 100,
+      "total_requests": 65192,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 13028.76,
+      "latency_ms": {
+        "min": 0.393,
+        "mean": 1.218,
+        "p50": 1.145,
+        "p90": 1.637,
+        "p95": 1.902,
+        "p99": 2.832,
+        "max": 6.442
+      },
+      "compute_ms": {
+        "mean": 0.014,
+        "p50": 0.013,
+        "p95": 0.017
+      },
+      "overhead_mean_ms": 1.204,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 147.4,
+        "peak_cpu_pct": 295.71,
+        "avg_mem_mib": 70.12,
+        "peak_mem_mib": 70.49
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/crypto",
+      "param_label": "iterations",
+      "param_value": 100,
+      "total_requests": 158116,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5.01,
+      "rps": 31585.72,
+      "latency_ms": {
+        "min": 0.107,
+        "mean": 0.499,
+        "p50": 0.464,
+        "p90": 0.693,
+        "p95": 0.82,
+        "p99": 1.285,
+        "max": 6.705
+      },
+      "compute_ms": {
+        "mean": 0.014,
+        "p50": 0.013,
+        "p95": 0.017
+      },
+      "overhead_mean_ms": 0.485,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 122.78,
+        "peak_cpu_pct": 207.7,
+        "avg_mem_mib": 25.93,
+        "peak_mem_mib": 26.28
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/crypto",
+      "param_label": "iterations",
+      "param_value": 500,
+      "total_requests": 65789,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 13149.78,
+      "latency_ms": {
+        "min": 0.174,
+        "mean": 1.21,
+        "p50": 1.089,
+        "p90": 2.271,
+        "p95": 2.584,
+        "p99": 3.187,
+        "max": 7.929
+      },
+      "compute_ms": {
+        "mean": 0.099,
+        "p50": 0.096,
+        "p95": 0.118
+      },
+      "overhead_mean_ms": 1.111,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 127.34,
+        "peak_cpu_pct": 215.72,
+        "avg_mem_mib": 49.53,
+        "peak_mem_mib": 50
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/crypto",
+      "param_label": "iterations",
+      "param_value": 500,
+      "total_requests": 87687,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 17524.94,
+      "latency_ms": {
+        "min": 0.143,
+        "mean": 0.906,
+        "p50": 0.81,
+        "p90": 1.646,
+        "p95": 1.896,
+        "p99": 2.398,
+        "max": 6.26
+      },
+      "compute_ms": {
+        "mean": 0.058,
+        "p50": 0.056,
+        "p95": 0.077
+      },
+      "overhead_mean_ms": 0.848,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 127.18,
+        "peak_cpu_pct": 216.73,
+        "avg_mem_mib": 49.62,
+        "peak_mem_mib": 49.85
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/crypto",
+      "param_label": "iterations",
+      "param_value": 500,
+      "total_requests": 59832,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 11955.28,
+      "latency_ms": {
+        "min": 0.441,
+        "mean": 1.327,
+        "p50": 1.256,
+        "p90": 1.78,
+        "p95": 2.05,
+        "p99": 2.963,
+        "max": 6.659
+      },
+      "compute_ms": {
+        "mean": 0.069,
+        "p50": 0.062,
+        "p95": 0.085
+      },
+      "overhead_mean_ms": 1.258,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 138.82,
+        "peak_cpu_pct": 348.26,
+        "avg_mem_mib": 70.57,
+        "peak_mem_mib": 70.96
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/crypto",
+      "param_label": "iterations",
+      "param_value": 500,
+      "total_requests": 85198,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 17025.01,
+      "latency_ms": {
+        "min": 0.165,
+        "mean": 0.928,
+        "p50": 0.556,
+        "p90": 0.837,
+        "p95": 0.995,
+        "p99": 2.048,
+        "max": 41.443
+      },
+      "compute_ms": {
+        "mean": 0.086,
+        "p50": 0.061,
+        "p95": 0.108
+      },
+      "overhead_mean_ms": 0.842,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 6,
+        "avg_cpu_pct": 101.85,
+        "peak_cpu_pct": 206.59,
+        "avg_mem_mib": 27.04,
+        "peak_mem_mib": 27.45
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/crypto",
+      "param_label": "iterations",
+      "param_value": 1000,
+      "total_requests": 42695,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 8534.6,
+      "latency_ms": {
+        "min": 0.267,
+        "mean": 1.867,
+        "p50": 1.708,
+        "p90": 3.514,
+        "p95": 4.036,
+        "p99": 4.857,
+        "max": 10.292
+      },
+      "compute_ms": {
+        "mean": 0.183,
+        "p50": 0.177,
+        "p95": 0.222
+      },
+      "overhead_mean_ms": 1.684,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 209.12,
+        "peak_cpu_pct": 213.04,
+        "avg_mem_mib": 49.91,
+        "peak_mem_mib": 50.05
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/crypto",
+      "param_label": "iterations",
+      "param_value": 1000,
+      "total_requests": 60599,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 12112.28,
+      "latency_ms": {
+        "min": 0.201,
+        "mean": 1.314,
+        "p50": 1.204,
+        "p90": 2.48,
+        "p95": 2.839,
+        "p99": 3.487,
+        "max": 6.815
+      },
+      "compute_ms": {
+        "mean": 0.113,
+        "p50": 0.11,
+        "p95": 0.147
+      },
+      "overhead_mean_ms": 1.201,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 127.41,
+        "peak_cpu_pct": 215.89,
+        "avg_mem_mib": 49.78,
+        "peak_mem_mib": 49.88
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/crypto",
+      "param_label": "iterations",
+      "param_value": 1000,
+      "total_requests": 46761,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 9347,
+      "latency_ms": {
+        "min": 0.488,
+        "mean": 1.701,
+        "p50": 1.398,
+        "p90": 2.006,
+        "p95": 2.368,
+        "p99": 15.913,
+        "max": 21.398
+      },
+      "compute_ms": {
+        "mean": 0.153,
+        "p50": 0.134,
+        "p95": 0.185
+      },
+      "overhead_mean_ms": 1.548,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 224.46,
+        "peak_cpu_pct": 338.46,
+        "avg_mem_mib": 71.44,
+        "peak_mem_mib": 71.83
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/crypto",
+      "param_label": "iterations",
+      "param_value": 1000,
+      "total_requests": 53377,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 10667.22,
+      "latency_ms": {
+        "min": 0.21,
+        "mean": 1.489,
+        "p50": 0.706,
+        "p90": 1.032,
+        "p95": 1.216,
+        "p99": 50.613,
+        "max": 55.018
+      },
+      "compute_ms": {
+        "mean": 0.214,
+        "p50": 0.138,
+        "p95": 0.271
+      },
+      "overhead_mean_ms": 1.275,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 152.26,
+        "peak_cpu_pct": 203.16,
+        "avg_mem_mib": 26.77,
+        "peak_mem_mib": 26.92
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/crypto",
+      "param_label": "iterations",
+      "param_value": 5000,
+      "total_requests": 11108,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 2221.07,
+      "latency_ms": {
+        "min": 0.962,
+        "mean": 7.186,
+        "p50": 6.466,
+        "p90": 13.671,
+        "p95": 15.913,
+        "p99": 18.454,
+        "max": 29.364
+      },
+      "compute_ms": {
+        "mean": 0.841,
+        "p50": 0.828,
+        "p95": 0.86
+      },
+      "overhead_mean_ms": 6.345,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 153.16,
+        "peak_cpu_pct": 206.36,
+        "avg_mem_mib": 49.46,
+        "peak_mem_mib": 49.82
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/crypto",
+      "param_label": "iterations",
+      "param_value": 5000,
+      "total_requests": 16586,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 3316.72,
+      "latency_ms": {
+        "min": 0.649,
+        "mean": 4.811,
+        "p50": 4.223,
+        "p90": 8.955,
+        "p95": 10.582,
+        "p99": 12.49,
+        "max": 70.256
+      },
+      "compute_ms": {
+        "mean": 0.563,
+        "p50": 0.536,
+        "p95": 0.569
+      },
+      "overhead_mean_ms": 4.248,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 153.51,
+        "peak_cpu_pct": 208.59,
+        "avg_mem_mib": 49.42,
+        "peak_mem_mib": 49.89
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/crypto",
+      "param_label": "iterations",
+      "param_value": 5000,
+      "total_requests": 12976,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 2594.86,
+      "latency_ms": {
+        "min": 1.132,
+        "mean": 6.153,
+        "p50": 3.063,
+        "p90": 5.059,
+        "p95": 48.937,
+        "p99": 55.54,
+        "max": 60.712
+      },
+      "compute_ms": {
+        "mean": 1.497,
+        "p50": 0.729,
+        "p95": 1.737
+      },
+      "overhead_mean_ms": 4.656,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 164.41,
+        "peak_cpu_pct": 248.69,
+        "avg_mem_mib": 70.61,
+        "peak_mem_mib": 70.76
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/crypto",
+      "param_label": "iterations",
+      "param_value": 5000,
+      "total_requests": 13083,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 2615.88,
+      "latency_ms": {
+        "min": 0.715,
+        "mean": 6.047,
+        "p50": 2.015,
+        "p90": 3.602,
+        "p95": 62.845,
+        "p99": 70.71,
+        "max": 75.271
+      },
+      "compute_ms": {
+        "mean": 1.837,
+        "p50": 0.738,
+        "p95": 1.826
+      },
+      "overhead_mean_ms": 4.21,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 198.4,
+        "peak_cpu_pct": 201.54,
+        "avg_mem_mib": 25.91,
+        "peak_mem_mib": 26.07
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/crypto",
+      "param_label": "iterations",
+      "param_value": 10000,
+      "total_requests": 5845,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 1168.86,
+      "latency_ms": {
+        "min": 1.78,
+        "mean": 13.657,
+        "p50": 13.793,
+        "p90": 20.516,
+        "p95": 22.078,
+        "p99": 24.952,
+        "max": 43.54
+      },
+      "compute_ms": {
+        "mean": 1.65,
+        "p50": 1.624,
+        "p95": 1.676
+      },
+      "overhead_mean_ms": 12.007,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 202.5,
+        "peak_cpu_pct": 204.34,
+        "avg_mem_mib": 49.95,
+        "peak_mem_mib": 50.03
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/crypto",
+      "param_label": "iterations",
+      "param_value": 10000,
+      "total_requests": 8829,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 1765.62,
+      "latency_ms": {
+        "min": 1.174,
+        "mean": 9.042,
+        "p50": 8.252,
+        "p90": 16.86,
+        "p95": 20,
+        "p99": 23.362,
+        "max": 29.161
+      },
+      "compute_ms": {
+        "mean": 1.08,
+        "p50": 1.065,
+        "p95": 1.08
+      },
+      "overhead_mean_ms": 7.962,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 203.64,
+        "peak_cpu_pct": 205.76,
+        "avg_mem_mib": 49.66,
+        "peak_mem_mib": 49.83
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/crypto",
+      "param_label": "iterations",
+      "param_value": 10000,
+      "total_requests": 6705,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 1340.79,
+      "latency_ms": {
+        "min": 1.646,
+        "mean": 11.916,
+        "p50": 4.055,
+        "p90": 65.445,
+        "p95": 70.709,
+        "p99": 73.126,
+        "max": 79.18
+      },
+      "compute_ms": {
+        "mean": 4.586,
+        "p50": 1.475,
+        "p95": 5.553
+      },
+      "overhead_mean_ms": 7.33,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 111.19,
+        "peak_cpu_pct": 222.81,
+        "avg_mem_mib": 69.93,
+        "peak_mem_mib": 70.56
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/crypto",
+      "param_label": "iterations",
+      "param_value": 10000,
+      "total_requests": 6695,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 1338.79,
+      "latency_ms": {
+        "min": 1.355,
+        "mean": 11.82,
+        "p50": 3.588,
+        "p90": 68.587,
+        "p95": 74.04,
+        "p99": 76.556,
+        "max": 83.661
+      },
+      "compute_ms": {
+        "mean": 4.592,
+        "p50": 1.493,
+        "p95": 5.144
+      },
+      "overhead_mean_ms": 7.228,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 148.72,
+        "peak_cpu_pct": 203.2,
+        "avg_mem_mib": 25.65,
+        "peak_mem_mib": 25.98
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/crypto",
+      "param_label": "iterations",
+      "param_value": 25000,
+      "total_requests": 2342,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 468.31,
+      "latency_ms": {
+        "min": 8.023,
+        "mean": 34.023,
+        "p50": 33.567,
+        "p90": 46.704,
+        "p95": 49.815,
+        "p99": 56.905,
+        "max": 97.765
+      },
+      "compute_ms": {
+        "mean": 4.138,
+        "p50": 4.026,
+        "p95": 4.752
+      },
+      "overhead_mean_ms": 29.885,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 203.64,
+        "peak_cpu_pct": 204.37,
+        "avg_mem_mib": 49.36,
+        "peak_mem_mib": 49.58
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/crypto",
+      "param_label": "iterations",
+      "param_value": 25000,
+      "total_requests": 2680,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 535.86,
+      "latency_ms": {
+        "min": 2.848,
+        "mean": 29.576,
+        "p50": 8.955,
+        "p90": 82.464,
+        "p95": 84.758,
+        "p99": 89.009,
+        "max": 95.047
+      },
+      "compute_ms": {
+        "mean": 14.946,
+        "p50": 3.899,
+        "p95": 78.983
+      },
+      "overhead_mean_ms": 14.63,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 200.62,
+        "peak_cpu_pct": 201.22,
+        "avg_mem_mib": 49.15,
+        "peak_mem_mib": 49.26
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/crypto",
+      "param_label": "iterations",
+      "param_value": 25000,
+      "total_requests": 2734,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 546.57,
+      "latency_ms": {
+        "min": 3.829,
+        "mean": 29.206,
+        "p50": 9.817,
+        "p90": 80.116,
+        "p95": 82.225,
+        "p99": 85.44,
+        "max": 94.491
+      },
+      "compute_ms": {
+        "mean": 14.698,
+        "p50": 4.894,
+        "p95": 76.323
+      },
+      "overhead_mean_ms": 14.508,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 142.5,
+        "peak_cpu_pct": 214.06,
+        "avg_mem_mib": 70.2,
+        "peak_mem_mib": 70.51
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/crypto",
+      "param_label": "iterations",
+      "param_value": 25000,
+      "total_requests": 2708,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 541.44,
+      "latency_ms": {
+        "min": 2.854,
+        "mean": 29.231,
+        "p50": 9.076,
+        "p90": 82.287,
+        "p95": 84.521,
+        "p99": 88.35,
+        "max": 96.296
+      },
+      "compute_ms": {
+        "mean": 16.682,
+        "p50": 5.347,
+        "p95": 80.132
+      },
+      "overhead_mean_ms": 12.549,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 200.78,
+        "peak_cpu_pct": 204.19,
+        "avg_mem_mib": 25.62,
+        "peak_mem_mib": 25.91
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "go",
+      "url": "http://127.0.0.1:8088/go/crypto",
+      "param_label": "iterations",
+      "param_value": 50000,
+      "total_requests": 1216,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 243.16,
+      "latency_ms": {
+        "min": 16.023,
+        "mean": 65.341,
+        "p50": 64.484,
+        "p90": 86.496,
+        "p95": 90.477,
+        "p99": 105.847,
+        "max": 178.263
+      },
+      "compute_ms": {
+        "mean": 8.07,
+        "p50": 7.975,
+        "p95": 8.255
+      },
+      "overhead_mean_ms": 57.271,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 151.52,
+        "peak_cpu_pct": 202.09,
+        "avg_mem_mib": 49.56,
+        "peak_mem_mib": 49.94
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "cgo",
+      "url": "http://127.0.0.1:8088/cgo/crypto",
+      "param_label": "iterations",
+      "param_value": 50000,
+      "total_requests": 1340,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 267.95,
+      "latency_ms": {
+        "min": 6.09,
+        "mean": 59.261,
+        "p50": 84.571,
+        "p90": 96.372,
+        "p95": 99.751,
+        "p99": 145.291,
+        "max": 188.046
+      },
+      "compute_ms": {
+        "mean": 38.471,
+        "p50": 12.485,
+        "p95": 92.427
+      },
+      "overhead_mean_ms": 20.79,
+      "resources": {
+        "containers": [
+          "gorust-api-go"
+        ],
+        "samples": 3,
+        "avg_cpu_pct": 200.69,
+        "peak_cpu_pct": 200.96,
+        "avg_mem_mib": 49.65,
+        "peak_mem_mib": 49.66
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "grpc",
+      "url": "http://127.0.0.1:8088/grpc/crypto",
+      "param_label": "iterations",
+      "param_value": 50000,
+      "total_requests": 1351,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 270.13,
+      "latency_ms": {
+        "min": 8.068,
+        "mean": 59.104,
+        "p50": 84.373,
+        "p90": 95.131,
+        "p95": 97.519,
+        "p99": 102.491,
+        "max": 180.914
+      },
+      "compute_ms": {
+        "mean": 42.088,
+        "p50": 14.936,
+        "p95": 91.516
+      },
+      "overhead_mean_ms": 17.016,
+      "resources": {
+        "containers": [
+          "gorust-api-go",
+          "gorust-rust-grpc"
+        ],
+        "samples": 5,
+        "avg_cpu_pct": 83.6,
+        "peak_cpu_pct": 207.67,
+        "avg_mem_mib": 69.72,
+        "peak_mem_mib": 70.48
+      }
+    },
+    {
+      "suite": "crypto_curve",
+      "workload": "crypto",
+      "topology": "rust",
+      "url": "http://127.0.0.1:8081/rust/crypto",
+      "param_label": "iterations",
+      "param_value": 50000,
+      "total_requests": 1340,
+      "error_count": 0,
+      "error_rate_pct": 0,
+      "elapsed_sec": 5,
+      "rps": 267.91,
+      "latency_ms": {
+        "min": 6.584,
+        "mean": 58.751,
+        "p50": 84.149,
+        "p90": 95.963,
+        "p95": 99.128,
+        "p99": 104.535,
+        "max": 182.007
+      },
+      "compute_ms": {
+        "mean": 42.745,
+        "p50": 15.616,
+        "p95": 94.143
+      },
+      "overhead_mean_ms": 16.006,
+      "resources": {
+        "containers": [
+          "gorust-api-rust"
+        ],
+        "samples": 4,
+        "avg_cpu_pct": 147.72,
+        "peak_cpu_pct": 205.35,
+        "avg_mem_mib": 25.53,
+        "peak_mem_mib": 25.7
+      }
+    }
+  ]
+}

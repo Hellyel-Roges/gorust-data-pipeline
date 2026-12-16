@@ -4,25 +4,30 @@ set -euo pipefail
 GO_PORT="${GO_PORT:-8088}"
 RUST_PORT="${RUST_PORT:-8081}"
 GRPC_PORT="${GRPC_PORT:-50051}"
+SKIP_SPAWN="${SKIP_SPAWN:-0}"
 
 cleanup() {
-  kill "${PID_GRPC:-}" "${PID_RUST:-}" "${PID_GO:-}" 2>/dev/null || true
-  wait 2>/dev/null || true
+  if [[ "$SKIP_SPAWN" != "1" ]]; then
+    kill "${PID_GRPC:-}" "${PID_RUST:-}" "${PID_GO:-}" 2>/dev/null || true
+    wait 2>/dev/null || true
+  fi
 }
 trap cleanup EXIT
 
-GRPC_ADDR="127.0.0.1:${GRPC_PORT}" ./target/release/rust-grpc &
-PID_GRPC=$!
+if [[ "$SKIP_SPAWN" != "1" ]]; then
+  GRPC_ADDR="127.0.0.1:${GRPC_PORT}" ./target/release/rust-grpc &
+  PID_GRPC=$!
 
-HTTP_ADDR="127.0.0.1:${RUST_PORT}" ./target/release/api-rust &
-PID_RUST=$!
+  HTTP_ADDR="127.0.0.1:${RUST_PORT}" ./target/release/api-rust &
+  PID_RUST=$!
 
-HTTP_ADDR=":${GO_PORT}" RUST_GRPC_URL="127.0.0.1:${GRPC_PORT}" ./api-go/api-go &
-PID_GO=$!
+  HTTP_ADDR=":${GO_PORT}" RUST_GRPC_URL="127.0.0.1:${GRPC_PORT}" ./api-go/api-go &
+  PID_GO=$!
+fi
 
-# Aguarda readiness real dos servidores HTTP (até 6s)
+# Aguarda readiness real dos servidores HTTP (até 10s)
 ready=0
-for _ in $(seq 1 30); do
+for _ in $(seq 1 50); do
   if curl -fsS "http://127.0.0.1:${GO_PORT}/health" >/dev/null 2>&1 && \
      curl -fsS "http://127.0.0.1:${RUST_PORT}/health" >/dev/null 2>&1; then
     ready=1

@@ -1,21 +1,50 @@
-version: '3.8'
 services:
-  # O Gateway Principal em Go
-  api-go:
-    build: 
-      context: ./api-go
+  rust-grpc:
+    container_name: gorust-rust-grpc
+    build:
+      context: .
       dockerfile: Dockerfile
-    ports:
-      - "8080:8080"
+      target: rust-grpc
     environment:
-      - RUST_GRPC_URL=rust-grpc:50051
+      GRPC_ADDR: "0.0.0.0:50051"
+    cpus: 2.0
+    mem_limit: 512m
+    networks:
+      - arena
+
+  api-rust:
+    container_name: gorust-api-rust
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api-rust
+    environment:
+      HTTP_ADDR: "0.0.0.0:8081"
+    ports:
+      - "${RUST_PORT:-8081}:8081"
+    cpus: 2.0
+    mem_limit: 512m
+    networks:
+      - arena
+
+  api-go:
+    container_name: gorust-api-go
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api-go
+    environment:
+      HTTP_ADDR: ":8080"
+      RUST_GRPC_URL: "rust-grpc:50051"
+    ports:
+      - "${GO_PORT:-8088}:8080"
     depends_on:
       - rust-grpc
+    cpus: 2.0
+    mem_limit: 512m
+    networks:
+      - arena
 
-  # O Worker gRPC em Rust
-  rust-grpc:
-    build:
-      context: ./rust-grpc
-      dockerfile: Dockerfile
-    ports:
-      - "50051:50051"
+networks:
+  arena:
+    driver: bridge
